@@ -1,0 +1,2 @@
+[web]
+nginx ansible_host=127.0.0.1 ansible_port=2222 ansible_private_key_file=~/Projects/otus-linux-administration-professional/task-12/Ansible/.vagrant/machines/nginx/virtualbox/private_key
