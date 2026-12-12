@@ -1,0 +1,25 @@
+---
+- name: Disks | Provision disks - format, create filesystem, mount
+  hosts: all
+  become: true
+  vars:
+    disks:
+      - dev: /dev/sdc
+        mount_point: /mnt/disk1
+      - dev: /dev/sdd
+        mount_point: /mnt/disk2
+
+  tasks:
+    - name: Format disks and create ext4 filesystems
+      community.general.filesystem:
+        fstype: ext4
+        dev: "{{ item.dev }}"
+      loop: "{{ disks }}"
+
+    - name: Mount disks and make persistent in /etc/fstab
+      ansible.posix.mount:
+        path: "{{ item.mount_point }}"
+        src: "{{ item.dev }}"
+        fstype: ext4
+        state: mounted
+      loop: "{{ disks }}"
