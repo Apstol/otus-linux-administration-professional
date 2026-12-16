@@ -1,0 +1,5 @@
+services:
+  nginx:
+    image: dmitriitarabukin/test-repo:1.0
+    ports:
+      - "8081:80"
